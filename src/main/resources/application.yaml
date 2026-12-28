@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: jenkins-pcf-demo
+server:
+  port: 8081
