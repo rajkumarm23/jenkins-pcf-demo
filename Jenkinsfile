@@ -1,7 +1,7 @@
 Pipeline{
     agent any
     tools {
-        JDK 'JDK 17'
+        jdk 'JDK 17'
         maven 'Maven 3.9.14'
     }
     environment {
