@@ -1,0 +1,9 @@
+applications:
+  - name: jenkins-pcf-demo
+    memory: 512M
+    instances: 1
+    path: target/jenkins-pcf-demo-0.0.1-SNAPSHOT.jar
+    buildpacks:
+      - java_buildpack
+    env:
+      SPRING_PROFILES_ACTIVE: dev
