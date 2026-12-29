@@ -1,8 +1,8 @@
 pipeline{
     agent any
     tools {
-        jdk 'JDK 17'
-        maven 'Maven 3.9.14'
+        jdk 'JDK'
+        maven 'Maven'
     }
     environment {
         APP_NAME = 'jenkins-pcf-demo'
