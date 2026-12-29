@@ -4,9 +4,6 @@ pipeline{
         jdk 'JDK'
         maven 'Maven'
     }
-    environment {
-        APP_NAME = 'jenkins-pcf-demo'
-    }
     stages{
         stage('Checkout') {
             steps {
@@ -35,14 +32,15 @@ pipeline{
         stage('artifact') {
             steps {
                 echo 'Archiving the artifact...'
-                archiveArtifacts artifacts: '**/target/*.jar', fingerprint: true
+                archiveArtifacts artifacts: '**/target/*.war', fingerprint: true
             }
         }
         stage('Deploy') {
             steps {
-                echo 'Deploying the application...'
-                // Add deployment steps here
-                bat 'cf push %APP_NAME% -f manifest.yml'
+                echo 'Deploying to the local Tomcat server...'
+                bat 'if not defined TOMCAT_HOME (echo TOMCAT_HOME must point to the local Tomcat installation on this Jenkins agent. & exit /b 1)'
+                bat 'if not exist "%TOMCAT_HOME%\\webapps" (echo Tomcat webapps directory not found under TOMCAT_HOME. & exit /b 1)'
+                bat 'copy /Y "target\\jenkins-pcf-demo-0.0.1-SNAPSHOT.war" "%TOMCAT_HOME%\\webapps\\jenkins-pcf-demo.war"'
             }
         }
     }
