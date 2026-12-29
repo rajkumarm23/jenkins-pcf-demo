@@ -46,7 +46,7 @@ pipeline{
             }
         }
     }
-    Post{
+    post{
 
         success {
             echo 'Pipeline completed successfully!'
