@@ -37,7 +37,7 @@ pipeline{
         }
         stage('Deploy') {
             environment {
-                TOMCAT_HOME = 'C:\\Tomcat11'
+                TOMCAT_HOME = 'C:\\Program Files\\Apache Software Foundation\\Tomcat 11.0'
             }
 
             steps {
